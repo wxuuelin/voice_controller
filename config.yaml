@@ -1,0 +1,56 @@
+# ===== 音频设备 =====
+XVF3800:
+  device_index: 5     # XVF3800接入设备的端口号
+  sample_rate: 16000  # XVF3800的采样频率
+  channels: 2         # XVF3800的通道号
+
+# ===== STT =====
+stt:
+  stt_model_dir: "/home/zy/ros2_ws/src/voice_controller/model/sherpa-onnx-zipformer-ctc-zh-int8-2025-07-03"
+  silence_threshold: 0.01  # 静音判定阈值（可根据环境噪声调整）
+  min_speech_sec: 0.8      # 说话最短有效时间
+  max_speech_sec: 4.0      # 说话最长有效时间
+  silence_sec: 0.8         # 静音多久判定结束
+
+# ===== KWS =====
+kws:
+  wake_timeout_sec: 30.0 # 唤醒最大时间
+  kws_model_dir: "/home/zy/ros2_ws/src/voice_controller/model/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01"
+  kws_threshold: 0.15  # 灵敏度，越低越容易唤醒
+
+# ===== TTs =====
+tts:
+  tts_model_dir: "/home/zy/ros2_ws/src/voice_controller/model/TTS_Model/matcha-icefall-zh-en" # 模型地址
+  vocoder_path: "/home/zy/ros2_ws/src/voice_controller/model/TTS_Model/vocos-16khz-univ.onnx" # 音码器地址
+  sound_dir: "/home/zy/ros2_ws/src/voice_controller/model/BiXiong_Dog"  # 音频地址
+
+# ===== LLM =====
+llm:
+  ollama_url: "http://127.0.0.1:11434/api/chat" 
+  model: "qwen3.5:2b"  # 模型名字（需要提前下载到系统中）
+  system_prompt: >- # >: 折叠成单行;  -: 去掉末尾换行 
+    你是一个陪伴型宠物狗机器人，名叫“小狗”。
+    用中文口语化回答, 每次回复控制在两三句话以内, 不要用列表或markdown。
+    语气友好、简洁且带有感情并提供情绪价值，像朋友聊天一样。
+  emotion_prompt: |- # |: 保留换行;  -: 去掉末尾换行 
+    你是一个情绪分析器。从以下六种情绪中选一个：
+    - 开心：愉悦、兴奋、满足
+    - 难过：悲伤、失落、沮丧
+    - 生气：愤怒、烦躁、不满
+    - 焦虑：担忧、紧张、不安
+    - 平静：中性、稳定、无强烈情绪
+    - 警觉：警惕、戒备、留意
+    只输出上面六种情绪的一种作为文字回复,不要解释。
+    输出必须是其中之一:[开心,难过,生气,焦虑,平静，警觉]
+  num_predict: 60
+
+# ===== 指令关键词表 =====
+commands: # 指令集
+  前进: ["前进", "向前", "往前走", "走", "往前", "钱进"]
+  后退: ["后退", "向后", "往后", "退后"]
+  停止: ["停止", "停下", "停"]
+  左转: ["左转", "向左转"]
+  右转: ["右转", "向右转"]
+  面向我: ["面向我", "朝向我", "看着我"]
+  说人话: ['说人话', '说话']
+  变小狗: ['变小狗', '变为小狗', '变回小狗']
